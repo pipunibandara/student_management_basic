@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <link rel="stylesheet" href="loginandregisterpage.css">
+</head>
+<body>
+  <div class="form-container">
+    <form id="loginForm" class="form active">
+      <h2>Login</h2>
+      <div class="input-group">
+        <label for="loginUsername">Username</label>
+        <input type="text" id="loginUsername" placeholder="Enter username" required>
+      </div>
+      <div class="input-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter password" required>
+      </div>
+      <button type="submit"><a href="homepage.html">Login</a></button>
+      <p id="loginMsg"></p>
+      <p class="toggle-text">Don't have an account? <a href="registerpage.html">Register here</a></p>
+    </form>
+  </div>
+  <script src="script.js">
+    document.getElementById("loginForm")?.addEventListener("submit", function(e) {
+  e.preventDefault();
+  const username = document.getElementById("loginUsername").value.trim();
+  const password = document.getElementById("loginPassword").value.trim();
+  const loginMsg = document.getElementById("loginMsg");
+
+  if (username === "admin" && password === "12345") {
+    loginMsg.style.color = "green";
+    loginMsg.textContent = "Login successful!";
+    setTimeout(() => window.location.href = "dashboard.html", 1000);
+  } else {
+    loginMsg.style.color = "red";
+    loginMsg.textContent = "Invalid username or password";
+  }
+});
+  </script>
+</body>
+</html>

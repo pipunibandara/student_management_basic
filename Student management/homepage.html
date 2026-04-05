@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Navigation</title>
+  <link rel="stylesheet" href="homepage.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">Student Management</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="contactpage.html">Contact</a></li>
+        <li><a href="studentpage.html">Student Profile</a></li>
+        <li><a href="loginpage.html">Login</a></li>
+        <li><a href="registerpage.html">Registration</a></li>
+      </ul>
+      <div class="menu-toggle" id="menuToggle">&#9776;</div>
+    </nav>
+  </header>
+
+  
+  <main>
+    <h1>Student Management </h1>
+    <p> University Of British College in UK.</p>
+  </main>
+
+  <script src="script.js">
+ 
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle?.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+});
+
+  </script>
+</body>
+</html>

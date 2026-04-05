@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile - British College in UK</title>
+  <link rel="stylesheet" href="studentpage.css">
+</head>
+<body>
+ 
+  <header>
+    <nav class="navbar">
+      <div class="logo">British College in UK</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="homepge.html">Home</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="studentpage.html" class="active">Student Profile</a></li>
+        <li><a href="login.html" id="loginLink">Login</a></li>
+        <li><a href="register.html" id="registerLink">Registration</a></li>
+      </ul>
+      <div class="menu-toggle" id="menuToggle">&#9776;</div>
+    </nav>
+  </header>
+
+  
+  <section class="profile">
+    <div class="profile-card">
+      <img src="https://via.placeholder.com/120" alt="Profile Picture" class="profile-pic">
+      <br><input type="file">
+      <h2 id="profileName">Student Name</h2>
+      <p id="profileEmail">student@email.com</p>
+      <button id="editProfileBtn">Edit Profile</button>
+      <button id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="profile-edit" id="profileEdit" style="display: none;">
+      <h3>Edit Profile</h3>
+      <form id="editForm">
+        <div class="input-group">
+          <label for="editName">Full Name</label>
+          <input type="text" id="editName" required>
+        </div>
+        <div class="input-group">
+          <label for="editEmail">Email</label>
+          <input type="email" id="editEmail" required>
+        </div>
+        <button type="submit">Save Changes</button>
+      </form>
+    </div>
+  </section>
+
+
+  <footer>
+    <p>© 2025 British College in UK. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js">
+
+   
+const storedUser = JSON.parse(localStorage.getItem('user'));
+
+const profileName = document.getElementById('profileName');
+const profileEmail = document.getElementById('profileEmail');
+const editProfileBtn = document.getElementById('editProfileBtn');
+const logoutBtn = document.getElementById('logoutBtn');
+const profileEdit = document.getElementById('profileEdit');
+const editForm = document.getElementById('editForm');
+const loginLink = document.getElementById('loginLink');
+const registerLink = document.getElementById('registerLink');
+
+
+if (profileName && storedUser) {
+  profileName.textContent = storedUser.name;
+  profileEmail.textContent = storedUser.email;
+
+  
+  if (loginLink) loginLink.style.display = "none";
+  if (registerLink) registerLink.style.display = "none";
+} else if (profileName) {
+
+  window.location.href = "login.html";
+}
+
+
+editProfileBtn?.addEventListener('click', () => {
+  profileEdit.style.display = 'block';
+  document.getElementById('editName').value = storedUser.name;
+  document.getElementById('editEmail').value = storedUser.email;
+});
+
+
+editForm?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const newName = document.getElementById('editName').value;
+  const newEmail = document.getElementById('editEmail').value;
+
+
+  localStorage.setItem('user', JSON.stringify({ name: newName, email: newEmail }));
+
+  profileName.textContent = newName;
+  profileEmail.textContent = newEmail;
+  profileEdit.style.display = 'none';
+
+  alert("Profile updated successfully!");
+});
+
+
+logoutBtn?.addEventListener('click', () => {
+  localStorage.removeItem('user');
+  window.location.href = "login.html";
+});
+
+  </script>
+</body>
+</html>

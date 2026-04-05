@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Page</title>
+  <link rel="stylesheet" href="loginandregisterpage.css">
+</head>
+<body>
+  <div class="form-container">
+    <form id="registerForm" class="form active">
+      <h2>Register</h2>
+      <div class="input-group">
+        <label for="regUsername">Username</label>
+        <input type="text" id="regUsername" placeholder="Choose username" required>
+      </div>
+      <div class="input-group">
+        <label for="regEmail">Email</label>
+        <input type="email" id="regEmail" placeholder="Enter email" required>
+      </div>
+      <div class="input-group">
+        <label for="regPassword">Password</label>
+        <input type="password" id="regPassword" placeholder="Enter password" required>
+      </div>
+      <div class="input-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+      </div>
+      <button type="submit">Register</button>
+      <p id="registerMsg"></p>
+      <p class="toggle-text">Already have an account? <a href="loginpage.html">Login here</a></p>
+    </form>
+  </div>
+  <script src="script.js">
+document.getElementById("registerForm")?.addEventListener("submit", function(e) {
+  e.preventDefault();
+  const username = document.getElementById("regUsername").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPassword").value.trim();
+  const confirmPassword = document.getElementById("confirmPassword").value.trim();
+  const registerMsg = document.getElementById("registerMsg");
+
+  if (password !== confirmPassword) {
+    registerMsg.style.color = "red";
+    registerMsg.textContent = "Passwords do not match!";
+    return;
+  }
+
+  if (username && email && password) {
+    registerMsg.style.color = "green";
+    registerMsg.textContent = "Registration successful!";
+    
+  } else {
+    registerMsg.style.color = "red";
+    registerMsg.textContent = "Please fill all fields correctly";
+  }
+});
+  </script>
+</body>
+</html>
